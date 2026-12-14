@@ -1,0 +1,30 @@
+<main>
+  <h1>{{ isRegister ? 'Sign up' : 'Sign in' }}</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>
+      Email
+      <input type="email" formControlName="email" />
+    </label>
+    @if (form.controls.email.invalid && form.controls.email.touched) {
+      <small>Enter a valid email address</small>
+    }
+
+    <label>
+      Password
+      <input type="password" formControlName="password" />
+    </label>
+    @if (form.controls.password.invalid && form.controls.password.touched) {
+      <small>Password must be at least 6 characters</small>
+    }
+
+    @if (error()) {
+      <small>{{ error() }}</small>
+    }
+
+    <button type="submit">{{ isRegister ? 'Sign up' : 'Sign in' }}</button>
+    <button type="button" (click)="toggleMode()">
+      {{ isRegister ? 'I already have an account' : 'Create an account' }}
+    </button>
+  </form>
+</main>

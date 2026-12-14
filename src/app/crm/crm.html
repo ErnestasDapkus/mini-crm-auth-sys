@@ -1,0 +1,86 @@
+<main>
+  <h1>Mini CRM</h1>
+  <p>{{ user?.email }}</p>
+  <button type="button" (click)="logout()">Log out</button>
+
+  <form [formGroup]="form" (ngSubmit)="register()">
+    <h2>Company</h2>
+
+    <label>
+      Company name *
+      <input formControlName="name" />
+    </label>
+    @if (invalid(form.controls.name)) {
+      <small>Name is required, 2 to 30 characters</small>
+    }
+
+    <label>
+      Company code
+      <input formControlName="code" />
+    </label>
+    @if (invalid(form.controls.code)) {
+      <small>Numbers only</small>
+    }
+
+    <label>
+      VAT registration code
+      <input formControlName="vatCode" />
+    </label>
+    @if (invalid(form.controls.vatCode)) {
+      <small>Numbers only or LT followed by numbers</small>
+    }
+
+    <label>
+      Address
+      <input formControlName="address" />
+    </label>
+
+    <label>
+      Email *
+      <input type="email" formControlName="email" />
+    </label>
+    @if (invalid(form.controls.email)) {
+      <small>Enter a valid email address</small>
+    }
+
+    <label>
+      Phone number
+      <input type="tel" formControlName="phone" placeholder="+37065312345" />
+    </label>
+    @if (invalid(form.controls.phone)) {
+      <small>Use + and digits, 10 to 12 characters</small>
+    }
+
+    <h2>Contacts</h2>
+
+    <div formArrayName="contacts">
+      @for (contact of contacts.controls; track contact) {
+        <fieldset [formGroupName]="$index">
+          <label>
+            First name
+            <input formControlName="firstName" />
+          </label>
+          <label>
+            Last name
+            <input formControlName="lastName" />
+          </label>
+          <label>
+            Position
+            <input formControlName="position" />
+          </label>
+          <label>
+            Phone number
+            <input type="tel" formControlName="phone" placeholder="+37065312345" />
+          </label>
+          @if (invalid(contact.controls.phone)) {
+            <small>Use + and digits, 10 to 12 characters</small>
+          }
+          <button type="button" (click)="removeContact($index)">Remove</button>
+        </fieldset>
+      }
+    </div>
+
+    <button type="button" (click)="addContact()">Add contact</button>
+    <button type="submit">Register</button>
+  </form>
+</main>
